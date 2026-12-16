@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יישומון שיטה 3 — השוואת פונקציות ומונוטוניות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Heebo', 'system-ui', 'sans-serif'] },
+                        colors: {
+                            cream: '#FAF7F2',
+                            ink: '#1C1917',
+                            tealmath: { 50: '#F0FDFA', 100: '#CCFBF1', 200: '#99F6E4', 600: '#0D9488', 700: '#0F766E', 800: '#115E59' },
+                            terracotta: { 50: '#FFF7ED', 100: '#FFEDD5', 200: '#FED7AA', 700: '#C2410C', 800: '#9A3412' }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        .math { direction: ltr; unicode-bidi: isolate; font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-weight: 700; white-space: nowrap; }
+        .math-prime { font-style: normal; font-weight: 900; display: inline-block; transform: translateY(-0.04em); padding: 0 0.04em; }
+        svg text { direction: ltr; unicode-bidi: isolate; }
+        input[type="range"].math-slider { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; background: #99F6E4; outline: none; }
+        input[type="range"].math-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 9999px; background: #0F766E; border: 3px solid #FFF; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+        <header class="rounded-3xl bg-white border-2 border-tealmath-200 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-tealmath-700 text-white font-black text-sm">יישומון 3 מתוך 5</span>
+                    <span class="px-3 py-1 rounded-full bg-tealmath-100 text-tealmath-800 font-bold text-xs sm:text-sm">השוואת גבהים</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-tealmath-800">
+                    השוואת פונקציות ומונוטוניות בקטעים שווי-אורך
+                </h1>
+                <p class="text-base sm:text-lg text-stone-600">
+                    השוו בין פונקציה גבוהה לנמוכה באותו קטע, וחקרו פונקציה עולה או יורדת על פני שני קטעים בעלי אותו אורך.
+                </p>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- כרטיס 3א: השוואת פונקציות באותו קטע -->
+            <section class="rounded-3xl bg-white border-2 border-tealmath-200 shadow-sm p-6 space-y-5 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-tealmath-700 text-white font-extrabold text-xs sm:text-sm">
+                        3א׳ — השוואת פונקציות באותו קטע
+                    </span>
+                    <p class="text-base text-stone-700 leading-relaxed">
+                        כאשר בקטע <span class="math">[a, b]</span> שתי הפונקציות חיוביות ומתקיים <span class="math">f(x) &gt; g(x)</span> לכל <span class="math">x</span> בקטע, גרף <span class="math">f(x)</span> נמצא מעל גרף <span class="math">g(x)</span> ולכן <span class="math text-tealmath-700">S(f) &gt; S(g)</span>.
+                    </p>
+
+                    <div class="rounded-2xl bg-tealmath-50/70 border border-tealmath-200 p-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm font-extrabold text-tealmath-800">
+                            <label for="m3a-height">שנו את גובה <span class="math">f(x)</span> מעל <span class="math">g(x)</span>:</label>
+                            <span class="px-3 py-0.5 rounded-full bg-tealmath-700 text-white font-bold"><span class="math">S(f) &gt; S(g)</span></span>
+                        </div>
+                        <input id="m3a-height" type="range" min="25" max="82" value="58" class="math-slider w-full">
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3">
+                        <svg viewBox="0 0 380 190" dir="ltr" class="w-full h-auto">
+                            <line x1="24" y1="152" x2="356" y2="152" stroke="#57534E" stroke-width="1.5"/>
+                            <polygon points="356,152 349,148 349,156" fill="#57534E"/>
+
+                            <path id="m3a-area" d="M 76 152 L 76 58 Q 190 32 304 62 L 304 152 Z" fill="#0D9488" fill-opacity="0.22"/>
+                            <path d="M 76 152 L 76 112 Q 190 92 304 114 L 304 152 Z" fill="#EA580C" fill-opacity="0.25"/>
+
+                            <path id="m3a-curve" d="M 48 66 Q 190 28 332 70" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M 48 118 Q 190 90 332 120" fill="none" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+
+                            <line id="m3a-bl" x1="76" y1="58" x2="76" y2="152" stroke="#44403C" stroke-width="1.4" stroke-dasharray="4 3"/>
+                            <line id="m3a-br" x1="304" y1="62" x2="304" y2="152" stroke="#44403C" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+                            <text id="m3a-lbl" x="190" y="30" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="16" fill="#0F766E">f(x)</text>
+                            <text x="190" y="134" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="16" fill="#C2410C">g(x)</text>
+                            <text x="76" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">a</text>
+                            <text x="304" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">b</text>
+                        </svg>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm font-semibold text-ink">
+                        <strong>נימוק לבגרות:</strong> "בקטע <span class="math">[a, b]</span> מתקיים <span class="math">f(x) &gt; g(x) &gt; 0</span> לכל <span class="math">x</span>, ולכן <span class="math text-tealmath-700">S(f) &gt; S(g)</span>."
+                    </div>
+                </div>
+            </section>
+
+            <!-- כרטיס 3ב: מונוטוניות בקטעים שווי-אורך -->
+            <section class="rounded-3xl bg-white border-2 border-terracotta-200 shadow-sm p-6 space-y-5 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-terracotta-700 text-white font-extrabold text-xs sm:text-sm">
+                        3ב׳ — מונוטוניות בקטעים שווי-אורך
+                    </span>
+                    <p class="text-base text-stone-700 leading-relaxed">
+                        כאשר שני הקטעים <span class="math">[a, b]</span> ו-<span class="math">[c, d]</span> שווי-אורך (<span class="math">b − a = d − c</span>) והפונקציה חיובית ועולה (<span class="math">f <span class="math-prime">′</span> (x) &gt; 0</span>) בקטעים, ערכי <span class="math">f(x)</span> בקטע הימני גבוהים יותר ולכן <span class="math text-terracotta-700">S₂ &gt; S₁</span> (ובפונקציה חיובית ויורדת מתקיים <span class="math text-terracotta-700">S₂ &lt; S₁</span>).
+                    </p>
+
+                    <div class="rounded-2xl bg-terracotta-50/70 border border-terracotta-200 p-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex p-1 rounded-xl bg-white border border-stone-200">
+                            <button type="button" data-dir="inc" class="dir-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-terracotta-700 text-white">פונקציה עולה</button>
+                            <button type="button" data-dir="dec" class="dir-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-stone-600">פונקציה יורדת</button>
+                        </div>
+                        <span id="m3b-res" class="px-3 py-1 rounded-full bg-terracotta-700 text-white font-extrabold text-sm"><span class="math">S₂ &gt; S₁</span></span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3">
+                        <svg viewBox="0 0 380 190" dir="ltr" class="w-full h-auto">
+                            <defs>
+                                <clipPath id="m3b-c1"><rect x="72" y="14" width="84" height="138"/></clipPath>
+                                <clipPath id="m3b-c2"><rect x="206" y="14" width="84" height="138"/></clipPath>
+                            </defs>
+                            <line x1="24" y1="152" x2="356" y2="152" stroke="#57534E" stroke-width="1.5"/>
+                            <polygon points="356,152 349,148 349,156" fill="#57534E"/>
+
+                            <path id="m3b-a1" d="M 44 134 Q 186 106 326 24 L 326 152 L 44 152 Z" fill="#EA580C" fill-opacity="0.25" clip-path="url(#m3b-c1)"/>
+                            <path id="m3b-a2" d="M 44 134 Q 186 106 326 24 L 326 152 L 44 152 Z" fill="#0D9488" fill-opacity="0.26" clip-path="url(#m3b-c2)"/>
+                            <path id="m3b-cv" d="M 44 134 Q 186 106 326 24" fill="none" stroke="#115E59" stroke-width="2.8" stroke-linecap="round"/>
+
+                            <text id="m3b-t1" x="114" y="138" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="16" fill="#C2410C">S₁</text>
+                            <text id="m3b-t2" x="248" y="114" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="16" fill="#0F766E">S₂</text>
+                            <text x="72" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">a</text>
+                            <text x="156" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">b</text>
+                            <text x="206" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">c</text>
+                            <text x="290" y="170" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="14" fill="#44403C">d</text>
+                        </svg>
+                    </div>
+                    <div id="m3b-phrase" class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm font-semibold text-ink">
+                        <strong>נימוק לבגרות:</strong> "הפונקציה חיובית ועולה והקטעים שווי-אורך (<span class="math">b − a = d − c</span>), ולכן <span class="math text-terracotta-700">S₂ &gt; S₁</span>."
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center text-sm text-stone-600 font-bold pb-4">הוכן על ידי רגינה צ'ולסקי</footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hSlider = document.getElementById('m3a-height');
+            hSlider.addEventListener('input', () => {
+                const y = Number(hSlider.value);
+                const peak = Math.max(12, y - 26);
+                document.getElementById('m3a-area').setAttribute('d', `M 76 152 L 76 ${y} Q 190 ${peak} 304 ${y + 4} L 304 152 Z`);
+                document.getElementById('m3a-curve').setAttribute('d', `M 48 ${y + 8} Q 190 ${peak - 4} 332 ${y + 12}`);
+                document.getElementById('m3a-bl').setAttribute('y1', y);
+                document.getElementById('m3a-br').setAttribute('y1', y + 4);
+                document.getElementById('m3a-lbl').setAttribute('y', Math.max(16, peak - 2));
+            });
+
+            document.querySelectorAll('.dir-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const isInc = btn.dataset.dir === 'inc';
+                    document.querySelectorAll('.dir-btn').forEach((b) => {
+                        b.className = `dir-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold ${b === btn ? 'bg-terracotta-700 text-white' : 'text-stone-600'}`;
+                    });
+                    const res = document.getElementById('m3b-res');
+                    const phrase = document.getElementById('m3b-phrase');
+                    if (isInc) {
+                        res.className = 'px-3 py-1 rounded-full bg-terracotta-700 text-white font-extrabold text-sm';
+                        res.innerHTML = '<span class="math">S₂ &gt; S₁</span>';
+                        document.getElementById('m3b-a1').setAttribute('d', 'M 44 134 Q 186 106 326 24 L 326 152 L 44 152 Z');
+                        document.getElementById('m3b-a2').setAttribute('d', 'M 44 134 Q 186 106 326 24 L 326 152 L 44 152 Z');
+                        document.getElementById('m3b-cv').setAttribute('d', 'M 44 134 Q 186 106 326 24');
+                        document.getElementById('m3b-t1').setAttribute('y', '138');
+                        document.getElementById('m3b-t2').setAttribute('y', '114');
+                        phrase.innerHTML = '<strong>נימוק לבגרות:</strong> "הפונקציה חיובית ועולה והקטעים שווי-אורך (<span class="math">b − a = d − c</span>), ולכן <span class="math text-terracotta-700">S₂ &gt; S₁</span>."';
+                    } else {
+                        res.className = 'px-3 py-1 rounded-full bg-tealmath-700 text-white font-extrabold text-sm';
+                        res.innerHTML = '<span class="math">S₂ &lt; S₁</span>';
+                        document.getElementById('m3b-a1').setAttribute('d', 'M 44 24 Q 186 106 326 134 L 326 152 L 44 152 Z');
+                        document.getElementById('m3b-a2').setAttribute('d', 'M 44 24 Q 186 106 326 134 L 326 152 L 44 152 Z');
+                        document.getElementById('m3b-cv').setAttribute('d', 'M 44 24 Q 186 106 326 134');
+                        document.getElementById('m3b-t1').setAttribute('y', '114');
+                        document.getElementById('m3b-t2').setAttribute('y', '138');
+                        phrase.innerHTML = '<strong>נימוק לבגרות:</strong> "הפונקציה חיובית ויורדת והקטעים שווי-אורך (<span class="math">b − a = d − c</span>), ולכן <span class="math text-tealmath-700">S₂ &lt; S₁</span>."';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
